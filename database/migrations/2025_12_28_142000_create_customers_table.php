@@ -14,10 +14,8 @@ return new class extends Migration
         Schema::create('customers', function (Blueprint $table) {
             $table->id();
             $table->string('fullname');
-            $table->dateTime('birth_date')->nullable();
             $table->string('gender');
             $table->string('phone_number');
-            $table->string('email')->nullable();
             $table->softDeletes();
 
             $table->timestamps();

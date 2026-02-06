@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use App\Enums\RepairStatus;
 use App\Models\RepairMaterial;
+use App\Enums\RepairType;
 
 class Repair extends Model
 {
@@ -17,8 +18,8 @@ class Repair extends Model
         'admission_date',
         'estimated_delivery_date',
         'total_amount',
-        'reported_defects',
-        'observations',
+        'type',    
+        'details',  
         'repair_status',
         'employee_id',
         'device_id',
@@ -29,7 +30,8 @@ class Repair extends Model
         'admission_date' => 'datetime',
         'estimated_delivery_date' => 'datetime',
         'repair_status' => RepairStatus::class, // Casteo automático al Enum
-    ];
+        'type' => RepairType::class,
+        ];
 
     public function employee(): BelongsTo
     {
@@ -46,7 +48,7 @@ class Repair extends Model
         return $this->belongsTo(Customer::class);
     }
 
-    public function details(): HasMany
+    public function serviceDetails(): HasMany
     {
         return $this->hasMany(RepairDetail::class);
     }

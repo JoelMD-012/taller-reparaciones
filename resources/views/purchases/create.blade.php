@@ -8,35 +8,7 @@
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
 <style>
-    /* --- ESTILOS MODAL --- */
-    .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); }
-    .modal-content { background-color: #314056; margin: 5% auto; padding: 25px; border: 1px solid #4b5563; width: 50%; border-radius: 8px; color: white; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
-    .close-modal { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
-    .close-modal:hover { color: white; }
-    .row-total { font-weight: bold; color: #10b981; }
 
-    /* --- ESTILOS SELECT2 MODO OSCURO --- */
-    .select2-container { width: 100% !important; }
-    .select2-container--default .select2-selection--single { background-color: #1f2937; border: 1px solid #374151; border-radius: 4px; height: 38px; color: white; }
-    .select2-container--default .select2-selection--single .select2-selection__rendered { color: #e5e7eb; line-height: 36px; }
-    .select2-container--default .select2-selection--single .select2-selection__arrow { height: 36px; }
-    .select2-dropdown { background-color: #1f2937; border: 1px solid #374151; color: white; }
-    .select2-search__field { background-color: #374151 !important; color: white !important; border: 1px solid #4b5563 !important; }
-    .select2-container--default .select2-results__option--selected { background-color: #374151; }
-    .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable { background-color: #3b82f6; color: white; }
-
-    /* --- ESTILOS AUTOCOMPLETE (PARA EL MODAL) --- */
-    .autocomplete-wrapper { position: relative; }
-    .suggestions-list {
-        position: absolute; top: 100%; left: 0; right: 0;
-        background-color: #1f2937; border: 1px solid #374151;
-        border-radius: 0 0 5px 5px; z-index: 3000; /* Z-index alto para estar sobre el modal */
-        list-style: none; padding: 0; margin: 0;
-        max-height: 150px; overflow-y: auto; display: none;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-    }
-    .suggestions-list li { padding: 10px; cursor: pointer; color: #e5e7eb; border-bottom: 1px solid rgba(255,255,255,0.05); }
-    .suggestions-list li:hover { background-color: #3b82f6; color: white; }
 </style>
 
 <div class="form-card" style="max-width: 100%;">

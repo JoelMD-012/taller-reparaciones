@@ -41,9 +41,14 @@
                         {{ $device->serial_number ?? '---' }}
                     </td>
                     <td>
+                        <a href="{{ route('devices.show', $device->id) }}" class="btn btn-info btn-sm" title="Ver Historial del Equipo" style="background-color: #0ea5e9; border: none; color: white;">
+                            <x-icons.eye class="icon-sm" />
+                        </a>
+
                         <a href="{{ route('repairs.create', ['device_id' => $device->id]) }}" class="btn btn-success btn-sm" title="Nueva Reparación">
                             <x-icons.wrench class="icon-sm" />
                         </a>
+                        
                         <a href="{{ route('devices.edit', $device->id) }}" class="btn btn-warning btn-sm">
                             <x-icons.pen class="icon-sm" />
                         </a>

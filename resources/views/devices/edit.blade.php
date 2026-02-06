@@ -61,10 +61,6 @@
                 <input type="text" name="serial_number" class="form-control" value="{{ $device->serial_number }}">
             </div>
 
-            <div class="form-group full-width">
-                <label>Detalles Físicos:</label>
-                <input type="text" name="device_detail" class="form-control" required value="{{ $device->device_detail }}">
-            </div>
         </div>
 
         <div style="margin-top: 20px; text-align: right;">

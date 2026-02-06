@@ -32,4 +32,8 @@ class Product extends Model
     {
         return $this->belongsTo(ProductBrand::class, 'product_brands_id');
     }
+    public function repairMaterials()
+    {
+        return $this->hasMany(RepairMaterial::class);
+    }
 }

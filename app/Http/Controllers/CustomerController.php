@@ -23,17 +23,14 @@ class CustomerController extends Controller
     {
         $validated = $request->validate([
             'fullname' => 'required|string|max:255',
-            'birth_date' => 'nullable|date',
-            'gender' => 'required|string', // <--- NUEVO
-            'phone_number' => 'required|string|max:20',
-            'email' => 'nullable|email|unique:customers,email',
+            'gender' => 'required|string', // <--- Restaurado
+            'phone_number' => 'nullable|string|max:20', // Opcional
         ]);
 
         Customer::create($validated);
 
         return redirect()->route('customers.index')->with('success', 'Cliente registrado correctamente.');
     }
-
     public function edit($id)
     {
         $customer = Customer::findOrFail($id);
@@ -46,10 +43,8 @@ class CustomerController extends Controller
 
         $validated = $request->validate([
             'fullname' => 'required|string|max:255',
-            'birth_date' => 'nullable|date',
-            'gender' => 'required|string', // <--- NUEVO
-            'phone_number' => 'required|string|max:20',
-            'email' => ['nullable', 'email', Rule::unique('customers')->ignore($customer->id)],
+            'gender' => 'required|string', // <--- Restaurado
+            'phone_number' => 'nullable|string|max:20', // Opcional
         ]);
 
         $customer->update($validated);

@@ -10,7 +10,7 @@ class RepairDetail extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['repair_id', 'detail', 'price'];
+    protected $fillable = ['repair_id', 'detail', 'cost', 'price'];
 
     public function repair(): BelongsTo
     {

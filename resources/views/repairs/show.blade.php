@@ -135,15 +135,11 @@
             </div>
 
             <div>
-                <div class="section-title">Reporte de Falla</div>
-                <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
-                    <p style="margin: 0; color: #e5e7eb;">{{ $repair->reported_defects }}</p>
-                </div>
 
-                <div class="section-title">Observaciones de Recepción</div>
+                <div class="section-title">Detalles Generales / Problema Reportado</div>
                 <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px;">
                     <p style="margin: 0; color: #aab8c5; font-style: italic;">
-                        {{ $repair->observations ?? 'Sin observaciones.' }}
+                        {{ $repair->details ?? 'Sin detalles registrados.' }}
                     </p>
                 </div>
             </div>
@@ -164,7 +160,7 @@
             </thead>
             <tbody>
                 {{-- 1. LISTAR SERVICIOS (MANO DE OBRA) --}}
-                @foreach($repair->details as $detail)
+                @foreach($repair->serviceDetails as $detail)
                 <tr>
                     <td>{{ $detail->detail }}</td>
                     <td style="text-align: center;"><span style="color: #aab8c5; font-size: 0.85em;">Servicio</span></td>

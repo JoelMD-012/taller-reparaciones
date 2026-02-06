@@ -11,6 +11,7 @@ use App\Http\Controllers\SaleController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\DeviceController;
 use App\Http\Controllers\RepairController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Response;
 
 // GRUPO 1: RUTAS PÚBLICAS (Solo para invitados)
@@ -46,7 +47,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory.index');
         Route::get('/inventory/{id}', [InventoryController::class, 'show'])->name('inventory.show');
         Route::resource('devices', DeviceController::class);
+        Route::get('/api/customers/search-details', [DeviceController::class, 'searchCustomers'])->name('api.customers.search_details');
         Route::resource('repairs', RepairController::class);
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+        Route::get('/api/dashboard/chart-data', [DashboardController::class, 'getChartData'])->name('api.dashboard.chart');
     
     // --- AGREGA ESTA LÍNEA ---
         Route::patch('/repairs/{id}/status', [RepairController::class, 'updateStatus'])->name('repairs.update-status');
@@ -56,6 +60,7 @@ Route::middleware('auth')->group(function () {
 
         // Ruta especial para crear producto "al vuelo" (AJAX)
         Route::post('/products/quick-store', [ProductController::class, 'storeQuick'])->name('products.quick_store');
+        Route::get('/api/services/search', [RepairController::class, 'searchServices'])->name('api.services.search');
 
         // RUTAS AJAX PARA SELECT2
         Route::get('/api/customers/search', [SaleController::class, 'searchCustomers'])->name('api.customers.search');

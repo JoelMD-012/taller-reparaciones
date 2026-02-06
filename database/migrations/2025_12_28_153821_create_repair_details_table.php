@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('repair_id')->constrained();
             $table->string('detail');
+            $table->decimal('cost',10,2)->default(0);
             $table->decimal('price',10,2);
             $table->timestamps();
         });

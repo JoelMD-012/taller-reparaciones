@@ -17,19 +17,19 @@
         </div>
 
         <nav class="nav-links">
-            <a href="#" class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+            <a href="{{ route('dashboard') }}" class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
                 <x-icons.dashboard class="icon-md" />
                 <span>Dashboard</span>
             </a>
-            <a href="{{ route('devices.index') }}" class="nav-item {{ request()->routeIs('repairs') ? 'active' : '' }}">
+            <a href="{{ route('devices.index') }}" class="nav-item {{ request()->routeIs('devices.*') ? 'active' : '' }}">
                 <x-icons.desktop class="icon-md" />
                 <span>Dispositivos</span>
             </a>
-            <a href="{{ route('repairs.index') }}" class="nav-item {{ request()->routeIs('repairs') ? 'active' : '' }}">
+            <a href="{{ route('repairs.index') }}" class="nav-item {{ request()->routeIs('repairs.*') ? 'active' : '' }}">
                 <x-icons.wrench class="icon-md" />
                 <span>Reparaciones</span>
             </a>
-            <a href="{{ route('sales.index') }}" class="nav-item request()->routeIs('sales') ? 'active' : '' }}">
+            <a href="{{ route('sales.index') }}" class="nav-item request()->routeIs('sales.*') ? 'active' : '' }}">
                 <x-icons.cart-shopping class="icon-md" />
                 <span>Ventas</span>
             </a>
@@ -41,7 +41,7 @@
                 <x-icons.boxes-stacked class="icon-md" />
                 <span>Inventario</span>
             </a>
-            <a href="{{ route('customers.index') }}" class="nav-item {{ request()->routeIs('employees.*') ? 'active' : '' }}">
+            <a href="{{ route('customers.index') }}" class="nav-item {{ request()->routeIs('customers.*') ? 'active' : '' }}">
                 <x-icons.users class="icon-md" />
                 <span>Clientes</span>
             </a>

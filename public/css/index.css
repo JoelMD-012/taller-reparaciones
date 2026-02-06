@@ -125,15 +125,7 @@ a { text-decoration: none; color: inherit; }
 /* --- PLACEHOLDERS --- */
 .placeholder-text { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--text-gray); font-style: italic; }
 
-/* Responsividad básica */
-@media (max-width: 1024px) {
-    .dashboard-grid-top, .dashboard-grid-bottom { grid-template-columns: 1fr; } /* 1 columna en tablets */
-    .sidebar { width: 90px; } /* Sidebar colapsado */
-    .nav-item span { display: none; } /* Ocultar textos */
-    .icon-xlg { width: 75px;}
-    .nav-item{justify-content: center;
-}
-}
+
 .logout-btn { color: #ef4444; margin-top: auto; }
 
 /* --- ESTILOS UI GLOBALES (Tablas, Botones, Formularios) --- */
@@ -271,11 +263,31 @@ svg { fill: currentColor; }
     color: #10b981;
     font-size: 1.1em;
 }
+/* Responsividad básica */
+@media (max-width: 1024px) {
+    .dashboard-grid-top, .dashboard-grid-bottom { grid-template-columns: 1fr; } /* 1 columna en tablets */
+    .sidebar { width: 90px; } /* Sidebar colapsado */
+    .nav-item span { display: none; } /* Ocultar textos */
+    .icon-xlg { width: 75px;}
+    .nav-item{justify-content: center;}
+    .table dt{
+        padding: 5px;
+    }
+    .stock-badge {
+        padding: 0px;
+    }
 
+}
 /* Responsividad para el Grid de Estadísticas */
 @media (max-width: 768px) {
     .stats-grid {
         grid-template-columns: 1fr;
+    }
+    .table dt{
+        padding: 5px;
+    }
+    .stock-badge {
+    padding: 0px;
     }
 }
 
@@ -601,3 +613,69 @@ svg { fill: currentColor; }
     gap: 5px;
     justify-content: flex-end; /* Alinear a la derecha */
 }
+
+    /* --- ESTILOS MODAL --- */
+    .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); }
+    .modal-content { background-color: #314056; margin: 5% auto; padding: 25px; border: 1px solid #4b5563; width: 50%; border-radius: 8px; color: white; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+    .close-modal { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+    .close-modal:hover { color: white; }
+    .row-total { font-weight: bold; color: #10b981; }
+
+    /* --- ESTILOS SELECT2 MODO OSCURO --- */
+    .select2-container { width: 100% !important; }
+    .select2-container--default .select2-selection--single { background-color: #1f2937; border: 1px solid #374151; border-radius: 4px; height: 38px; color: white; }
+    .select2-container--default .select2-selection--single .select2-selection__rendered { color: #e5e7eb; line-height: 36px; }
+    .select2-container--default .select2-selection--single .select2-selection__arrow { height: 36px; }
+    .select2-dropdown { background-color: #1f2937; border: 1px solid #374151; color: white; }
+    .select2-search__field { background-color: #374151 !important; color: white !important; border: 1px solid #4b5563 !important; }
+    .select2-container--default .select2-results__option--selected { background-color: #374151; }
+    .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable { background-color: #3b82f6; color: white; }
+
+    /* --- ESTILOS AUTOCOMPLETE (PARA EL MODAL) --- */
+    .autocomplete-wrapper { position: relative; }
+    .suggestions-list {
+        position: absolute; top: 100%; left: 0; right: 0;
+        background-color: #1f2937; border: 1px solid #374151;
+        border-radius: 0 0 5px 5px; z-index: 3000; /* Z-index alto para estar sobre el modal */
+        list-style: none; padding: 0; margin: 0;
+        max-height: 150px; overflow-y: auto; display: none;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+    .suggestions-list li { padding: 10px; cursor: pointer; color: #e5e7eb; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .suggestions-list li:hover { background-color: #3b82f6; color: white; }
+        /* Estilos Select2 Modo Oscuro */
+    .select2-container--default .select2-selection--single { background-color: #1f2937; border: 1px solid #374151; color: #fff; height: 38px; }
+    .select2-container--default .select2-selection--single .select2-selection__rendered { color: #e5e7eb; line-height: 36px; padding-left: 12px; }
+    .select2-container--default .select2-selection--single .select2-selection__arrow { height: 36px; }
+    .select2-dropdown { background-color: #1f2937; border: 1px solid #374151; color: #e5e7eb; }
+    .select2-search__field { background-color: #374151; color: white; border: 1px solid #4b5563; }
+    .select2-results__option--highlighted { background-color: #3b82f6 !important; color: white !important; }
+    .select2-container--default .select2-results__option--selected { background-color: #374151; }
+
+    /* Estilos Autocomplete (Buscador de Dispositivos) */
+    .autocomplete-wrapper { position: relative; }
+    .suggestions-list {
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background-color: #1f2937;
+        border: 1px solid #374151;
+        border-radius: 0 0 5px 5px;
+        z-index: 1000;
+        list-style: none;
+        padding: 0; margin: 0;
+        max-height: 250px;
+        overflow-y: auto;
+        display: none;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+    .suggestions-list li {
+        padding: 12px;
+        cursor: pointer;
+        color: #e5e7eb;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        display: flex; flex-direction: column;
+    }
+    .suggestions-list li:hover { background-color: #3b82f6; color: white; }
+    .device-main { font-weight: bold; font-size: 1em; color: white; }
+    .device-sub { font-size: 0.85em; color: #9ca3af; margin-top: 2px; }
+    .suggestions-list li:hover .device-sub { color: #d1d5db; }

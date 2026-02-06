@@ -11,7 +11,7 @@ class Customer extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $fillable = ['fullname','birth_date','gender', 'phone_number', 'email'];
+    protected $fillable = ['fullname','gender', 'phone_number'];
 
     protected $casts = [
         'birth_date' => 'date', 

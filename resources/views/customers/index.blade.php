@@ -32,10 +32,6 @@
                         {{ $customer->fullname }}
                     </td>
                     <td>
-                        <div style="margin-bottom: 4px;">
-                            <x-icons.calendar class="icon-sm" />
-                            {{ $customer->birth_date ? $customer->birth_date->format('d/m/Y') : 'N/A' }}
-                        </div>
                         <div style="font-size: 0.85em; color: #aab8c5;">
                             <x-icons.person-half-dress class="icon-sm" /> {{ $customer->gender }}
                         </div>
@@ -46,9 +42,6 @@
                             <a href="https://wa.me/591{{ $customer->phone_number }}" target="_blank" style="color: inherit; text-decoration: none;">
                                 {{ $customer->phone_number }}
                             </a>
-                        </div>
-                        <div>
-                            <x-icons.envelope class="icon-sm" /> {{ $customer->email }}
                         </div>
                     </td>
                     

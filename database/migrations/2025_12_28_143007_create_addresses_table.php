@@ -19,8 +19,8 @@ return new class extends Migration
             $table->morphs('addressable'); 
             
             $table->string('address')->nullable();
-            $table->decimal('latitude', 10, 8)->nullable();
-            $table->decimal('longitude', 11, 8)->nullable();
+            $table->decimal('latitude', 10, 10)->nullable();
+            $table->decimal('longitude', 10, 10)->nullable();
             $table->timestamps();
         });
     }

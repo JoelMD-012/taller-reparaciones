@@ -15,11 +15,6 @@
             </div>
 
             <div class="form-group">
-                <label>Fecha de Nacimiento:</label>
-                <input type="date" name="birth_date" class="form-control">
-            </div>
-
-            <div class="form-group">
                 <label>Género:</label>
                 <select name="gender" class="form-control" required>
                     <option value="" disabled selected>Seleccione una opción...</option>
@@ -33,9 +28,6 @@
                 <input type="text" name="phone_number" class="form-control" required placeholder="Ej: 70012345">
             </div>
             
-            <div class="form-group"> <label>Correo Electrónico:</label>
-                <input type="email" name="email" class="form-control" placeholder="correo@ejemplo.com">
-            </div>
         </div>
 
         <div style="margin-top: 20px; text-align: right;">

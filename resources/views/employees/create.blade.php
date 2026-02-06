@@ -48,7 +48,7 @@
             <div class="form-group">
                 <label>Rol / Cargo:</label>
                 <select name="role" class="form-control">
-                    <option value="admin">Administrador</option>
+                    <option value="administrador">Administrador</option>
                     <option value="vendedor">Vendedor</option>
                     <option value="tecnico">Técnico</option>
                 </select>

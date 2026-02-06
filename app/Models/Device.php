@@ -12,7 +12,6 @@ class Device extends Model
     use HasFactory;
 
     protected $fillable = [
-        'device_detail', 
         'serial_number', 
         'model_id', 
         'customer_id', 
